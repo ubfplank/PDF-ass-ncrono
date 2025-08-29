@@ -1,0 +1,45 @@
+{
+  "name": "codexocr",
+  "version": "1.0.0",
+  "description": "*Decifrando cada página, entregando cada palavra.*",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "npx concurrently \"npm:dev:api\" \"npm:dev:frontend\"",
+    "dev:api": "npm run dev --workspace=api",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "test": "npm test --workspaces",
+    "test:api": "npm test --workspace=api",
+    "test:frontend": "npm test --workspace=frontend",
+    "lint": "eslint . && packages\\worker\\venv\\Scripts\\python.exe -m flake8 packages/worker/src",
+    "lint:fix": "npm run lint:fix --workspaces --if-present"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/augolv/codexOCR.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/augolv/codexOCR/issues"
+  },
+  "homepage": "https://github.com/augolv/codexOCR#readme",
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.4",
+    "@typescript-eslint/eslint-plugin": "^8.35.0",
+    "@typescript-eslint/parser": "^8.35.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.30.0",
+    "eslint-config-prettier": "^10.1.5",
+    "eslint-plugin-prettier": "^5.5.1",
+    "eslint-plugin-react": "^7.37.5",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.35.1"
+  }
+}
